@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "node.inflight",
+	"version": "0.1.0",
+	"title": "In flight",
+	"description": "Each agent's own live checklist of work in progress, shown to the person in a session's In flight pane."
+}

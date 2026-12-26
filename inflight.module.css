@@ -1,0 +1,261 @@
+/* The In flight pane: one card per agent, status, progress bar, steps and the updated line; the composer chip that
+ * opens it. Elanor's tokens only, light and dark. */
+
+.pane {
+	height: 100%;
+	min-height: 0;
+	overflow: auto;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+}
+
+.body {
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+
+.card[data-inflight-status="waiting"] {
+	border-color: var(--semantic-color-border-warning);
+}
+
+.cardHead {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+
+.cardTitle {
+	margin: 0;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-emphasis);
+	overflow-wrap: anywhere;
+}
+
+.status {
+	flex: none;
+	font: var(--semantic-typography-ui-tertiary);
+	white-space: nowrap;
+}
+
+.status[data-inflight-status="working"] {
+	color: var(--semantic-color-text-link);
+}
+
+.status[data-inflight-status="waiting"] {
+	color: var(--semantic-color-text-warning);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.status[data-inflight-status="done"] {
+	color: var(--semantic-color-text-positive);
+}
+
+.summary {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.progress {
+	block-size: 2px;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-ghost-neutral);
+	overflow: hidden;
+}
+
+.progressFill {
+	block-size: 100%;
+	border-radius: inherit;
+	background: var(--semantic-color-background-fill-primary-positive);
+	transition: inline-size var(--semantic-transition-feedback);
+}
+
+.steps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	display: grid;
+	grid-template-columns: 1rem minmax(0, 1fr);
+	align-items: start;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+}
+
+.stepText {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.step[data-inflight-step="done"] .stepText {
+	color: var(--semantic-color-text-secondary);
+}
+
+.step[data-inflight-step="active"] .stepText {
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.step[data-inflight-step="waiting"] .stepText {
+	color: var(--semantic-color-text-warning);
+}
+
+.mark {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1rem;
+	block-size: 1rem;
+	margin-block-start: 0.15rem;
+	border-radius: 50%;
+}
+
+.mark svg {
+	inline-size: 0.65rem;
+	block-size: 0.65rem;
+}
+
+.mark[data-state="done"] {
+	background: var(--semantic-color-background-fill-primary-positive);
+	color: var(--semantic-color-text-on-primary-fill);
+}
+
+.mark[data-state="todo"] {
+	border: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-primary);
+}
+
+.mark[data-state="active"] {
+	border: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-information);
+}
+
+.mark[data-state="active"]::after,
+.mark[data-state="waiting"]::after {
+	content: "";
+	inline-size: 0.4rem;
+	block-size: 0.4rem;
+	border-radius: 50%;
+}
+
+.mark[data-state="active"]::after {
+	background: var(--semantic-color-background-fill-primary-information);
+}
+
+.mark[data-state="waiting"] {
+	border: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-warning);
+}
+
+.mark[data-state="waiting"]::after {
+	background: var(--semantic-color-background-fill-primary-warning);
+}
+
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.stale {
+	color: var(--semantic-color-text-warning);
+}
+
+.empty {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: var(--semantic-dimension-space-padding-large) var(--semantic-dimension-space-padding-medium);
+}
+
+.emptyTitle {
+	margin: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-label);
+}
+
+.note {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.faded {
+	padding: var(--semantic-dimension-space-padding-medium);
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.chip {
+	appearance: none;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	block-size: 2rem;
+	padding: 0 0.75rem;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color var(--semantic-transition-feedback);
+}
+
+.chip:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.chip:focus-visible {
+	outline: 2px solid var(--semantic-color-border-information);
+	outline-offset: 2px;
+}
+
+.chip[data-inflight-chip="waiting"] {
+	border-color: var(--semantic-color-border-warning);
+	color: var(--semantic-color-text-warning);
+}
+
+@media (max-width: 47.99rem) {
+	.chip {
+		block-size: 2.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chip,
+	.progressFill {
+		transition: none;
+	}
+}
