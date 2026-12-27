@@ -1,5 +1,7 @@
 # In flight
 
+[![CI](https://github.com/SteVwonder/pi-inflight/actions/workflows/ci.yml/badge.svg)](https://github.com/SteVwonder/pi-inflight/actions/workflows/ci.yml)
+
 Each agent's own live checklist of work in progress, shown to the person in a session's In flight pane.
 
 Every conversation in a session (the main agent and each subagent) publishes its own checklist with the `inflight__set` tool; the person sees one card per agent, marked **working**, **needs you** or **done**, with the current step, a progress bar, and when it last updated. When a session has checklists, the pane is placed beside the chat on its own (without taking focus).
