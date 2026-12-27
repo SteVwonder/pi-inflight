@@ -6,6 +6,7 @@
 		"pi-roam-plugin"
 	],
 	"license": "MIT",
+	"repository": "github:SteVwonder/pi-inflight",
 	"type": "module",
 	"exports": {
 		"./contract": "./contract.ts"
