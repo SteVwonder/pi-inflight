@@ -2,12 +2,12 @@
 // the server, ordered needs-you first, with steps and the updated line.
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { BACKGROUND_CONTEXT as context, sessionOf } from "@earendil-works/pi-roam/v1";
+import { sessionOf } from "@earendil-works/pi-roam/v1";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
-import { Inflight } from "../own.ts";
 import { InflightPaneView } from "../pane.tsx";
+import { publishChecklists } from "./inflight-view.node.ts";
 
 it("shows each agent's checklist live, needs-you first", async () => {
 	const page = await componentPage();
@@ -23,42 +23,7 @@ it("shows each agent's checklist live, needs-you first", async () => {
 	await page.screen.findByText("Nothing in flight yet");
 	await page.loaded();
 
-	await page.host.root(
-		async (ctx) => {
-			const ref = await ctx.get(Inflight, { session });
-			try {
-				await ref.set(
-					{
-						conversation: "1" as never,
-						agent: "main",
-						title: "Fix the parser",
-						summary: "Halfway through",
-						status: "working",
-						steps: [
-							{ text: "Read the grammar", state: "done" },
-							{ text: "Patch the rule", state: "active" },
-						],
-					},
-					ctx,
-				);
-				await ref.set(
-					{
-						conversation: "2" as never,
-						agent: "helper",
-						title: "Check the edge cases",
-						summary: "Needs a test fixture",
-						status: "waiting",
-						steps: [{ text: "Add the fixture", state: "waiting" }],
-					},
-					ctx,
-				);
-			} finally {
-				ref.release();
-			}
-		},
-		context,
-		{ principal: { kind: "server" } },
-	);
+	await publishChecklists(session);
 	await page.screen.findByText("Fix the parser");
 	await page.screen.findByText("Check the edge cases");
 	await page.screen.findByText("needs you");
