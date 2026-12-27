@@ -1,5 +1,5 @@
-/* The In flight pane: one card per agent, status, progress bar, steps and the updated line; the composer chip that
- * opens it. Elanor's tokens only, light and dark. */
+/* The In flight pane: one card per agent, status, progress bar, steps and the updated line.
+ * Elanor's tokens only, light and dark. */
 
 .pane {
 	height: 100%;
@@ -215,46 +215,7 @@
 	font: var(--semantic-typography-ui-secondary);
 }
 
-.chip {
-	appearance: none;
-	box-sizing: border-box;
-	display: inline-flex;
-	align-items: center;
-	block-size: 2rem;
-	padding: 0 0.75rem;
-	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
-	border-radius: var(--semantic-dimension-radius-full);
-	background: transparent;
-	color: var(--semantic-color-text-secondary);
-	font: var(--semantic-typography-ui-secondary);
-	white-space: nowrap;
-	cursor: pointer;
-	transition: background-color var(--semantic-transition-feedback);
-}
-
-.chip:hover {
-	background: var(--semantic-color-background-fill-ghost-hover);
-	color: var(--semantic-color-text-primary);
-}
-
-.chip:focus-visible {
-	outline: 2px solid var(--semantic-color-border-information);
-	outline-offset: 2px;
-}
-
-.chip[data-inflight-chip="waiting"] {
-	border-color: var(--semantic-color-border-warning);
-	color: var(--semantic-color-text-warning);
-}
-
-@media (max-width: 47.99rem) {
-	.chip {
-		block-size: 2.75rem;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
-	.chip,
 	.progressFill {
 		transition: none;
 	}

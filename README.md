@@ -20,8 +20,7 @@ Or add `git:github.com/SteVwonder/pi-inflight` with **Add plugin** on the Plugin
 
 ## What it adds
 
-- **In flight pane** — a side entry of `SessionParts`, with all of the session's checklists live from the server. It can be opened from the session area's **+** menu or the **In flight · N** chip under the composer; closing it keeps it closed until the session is opened again.
-- **Composer chip** — under the composer while the session has checklists; opens the pane. It reads **In flight · needs you** while any card needs the person.
+- **In flight pane** — a side entry of `SessionParts`, with all of the session's checklists live from the server. It opens beside the chat on its own the first time a session has checklists (without taking focus), and can be opened again from the session area's **+** menu; closing it keeps it closed until the session is opened again. Nothing is added under the composer.
 - **Agent tools** — `inflight__set` and `inflight__clear`, installed in every conversation of the session behind code mode. A prompt section tells the agent to keep its checklist current.
 - **Prompt section** — only where the calling conversation can call `inflight__set`; it names the tool, the statuses and the step states.
 

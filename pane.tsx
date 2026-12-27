@@ -1,5 +1,5 @@
-// The In flight pane, a side entry of a session view: one card per agent's checklist, live; and the small composer
-// chip that opens it when the session has checklists.
+// The In flight pane, a side entry of a session view: one card per agent's checklist, live; and the composer part,
+// drawing nothing, that opens it beside the chat when the session has checklists.
 
 import type { MessagesOf, SessionId, Translator } from "@earendil-works/pi-roam/v1";
 import { CheckIcon, ErrorLine, NotAvailable, useHeld, useMessages } from "@earendil-works/pi-roam/v1/web";
@@ -11,7 +11,7 @@ import { messages } from "./messages.ts";
 import { Inflight } from "./own.ts";
 import { InflightPane } from "./own.web.ts";
 
-/** What the pane and the chip read of the session's live object. */
+/** What the pane and the composer part read of the session's live object. */
 const READ = ["checklists"] as const;
 
 /** How long without a word makes a working card note it. */
@@ -41,36 +41,24 @@ export function InflightPaneView({ session }: { readonly session: SessionId }) {
 	);
 }
 
-/** The composer's chip: shown while the session has checklists; a press opens the pane. */
-export function InflightSummary({ where }: ComposerButtonProps) {
-	const { t } = useMessages(messages);
+/**
+ * The composer's part that opens the pane beside the chat. It draws nothing, so the composer's row under the frame
+ * stays hidden (its CSS hides the row when its parts draw nothing). The first time a session with checklists shows (or
+ * the first checklist arrives), it places the pane without moving the focus or the address; once per mount, so closing
+ * it keeps it closed until the session is opened again.
+ */
+export function InflightAutoOpen({ where }: ComposerButtonProps) {
 	const side = useSessionSide();
 	const session = where.session;
 	const hold = useHeld(Inflight, session === undefined ? undefined : { session }, READ);
 	const placed = useRef(false);
 	const count = hold.kind === "ready" ? hold.held.data.checklists.length : 0;
-	// The first time a session with checklists shows (or the first checklist arrives), place the pane beside the chat
-	// without moving the focus or the address. Once per mount, so closing it stays closed until the session is opened
-	// again.
 	useEffect(() => {
 		if (placed.current || session === undefined || side === undefined || count === 0) return;
 		placed.current = true;
 		side.open(InflightPane, undefined, { focus: false });
 	}, [session, side, count]);
-	if (session === undefined || side === undefined || hold.kind !== "ready") return null;
-	const checklists = hold.held.data.checklists;
-	if (checklists.length === 0) return null;
-	const waiting = checklists.some((checklist) => shownStatus(checklist) === "waiting");
-	return (
-		<button
-			className={styles.chip}
-			data-inflight-chip={waiting ? "waiting" : "active"}
-			onClick={() => side.open(InflightPane)}
-			type="button"
-		>
-			{waiting ? t("chipWaiting") : t("chip", checklists.length)}
-		</button>
-	);
+	return null;
 }
 
 /** The cards in the pane's order: needs you first, then working, then done, newest first within each. */
