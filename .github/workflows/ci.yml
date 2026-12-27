@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.1
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check (TypeScript, Biome, pi-roam plugin check)
+        run: npm run check
+      - name: Server tests
+        run: npm test
+      # GitHub's Ubuntu runners have google-chrome, which the page tests find on the PATH.
+      - name: Page tests
+        run: npm run test:page
