@@ -24,6 +24,12 @@ jobs:
           node-version: 26.15.1
           cache: npm
       - run: npm ci --ignore-scripts
+      # Published Pi Roam 1.12.0's plugin build refuses a plugin's imports of a built-in plugin's contract
+      # (`/v1/harness`, `/v1/server/sessions`, `/v1/worker/harness`) while Pi Roam sits inside the plugin's own
+      # root (its `node_modules`). Beside the checkout it is the app's API, as on an installed Pi. Drop this once
+      # a Pi Roam release fixes that.
+      - name: Move node_modules beside the checkout
+        run: mv node_modules ../node_modules
       - name: Check (TypeScript, Biome, pi-roam plugin check)
         run: npm run check
       - name: Server tests

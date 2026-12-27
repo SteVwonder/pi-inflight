@@ -65,6 +65,11 @@ npm run test:page
 `npm run test:page` runs the pane in a page of a real browser and needs Chrome or Chromium (`CHROMIUM_BIN` names one it
 doesn't find by itself).
 
+**Note.** Published Pi Roam 1.12.0's plugin build refuses the plugin's imports of built-in contracts (`/v1/harness`,
+`/v1/server/sessions`, `/v1/worker/harness`) while `node_modules` is a real folder inside the repository: the tests
+fail at start with "outside the plugin's root". Until a Pi Roam release fixes that, keep `node_modules` outside the
+checkout (a symlink to a real `node_modules` folder elsewhere works; CI moves the folder beside the checkout).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Stephen Herbein.
