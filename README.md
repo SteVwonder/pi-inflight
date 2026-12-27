@@ -6,6 +6,8 @@ Each agent's own live checklist of work in progress, shown to the person in a se
 
 Every conversation in a session (the main agent and each subagent) publishes its own checklist with the `inflight__set` tool; the person sees one card per agent, marked **working**, **needs you** or **done**, with the current step, a progress bar, and when it last updated. When a session has checklists, the pane is placed beside the chat on its own (without taking focus).
 
+![The In flight pane beside the chat: one agent's card, working, with its steps and progress bar](docs/inflight-pane.jpeg)
+
 ## Install
 
 A Pi Roam plugin, for Pi Roam 1.12 or later. In a running Pi:
